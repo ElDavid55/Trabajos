@@ -1,0 +1,319 @@
+/* =========================================
+    COLORES (variables)
+   ========================================= */
+:root {
+  --fondo: #000;
+  --texto: #f2f2f2;
+  --texto-suave: #8a8a8a;
+  --borde: #2a2a2a;
+  --caja: #0d0d0d;
+
+  --color-ganar: #7fe3a1;
+  --color-perder: #ff7a7a;
+  --color-empate: #f5d36b;
+  --rojo-salir: #d62828;
+  --rojo-salir-oscuro: #b01e1e;
+}
+
+/* =========================================
+      AJUSTES GENERALES
+   ========================================= */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  background: var(--fondo);
+  color: var(--texto);
+  font-family: "Trebuchet MS", "Segoe UI", Helvetica, Arial, sans-serif;
+
+  display: flex;
+  justify-content: center;
+  padding: 72px 16px 32px 16px;   /* arriba deja espacio para el botón de salir */
+}
+
+main {
+  width: 100%;
+  max-width: 560px;
+  text-align: center;
+}
+
+/* Las imágenes nunca se salen de su caja */
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* =========================================
+    BARRA SUPERIOR NEGRA + BOTÓN SALIR (arriba a la izquierda)
+   ========================================= */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: calc(56px + env(safe-area-inset-top, 0px));
+  background: var(--fondo);
+  border-bottom: 1px solid var(--borde);
+  z-index: 999;
+}
+
+.btn-salir {
+  position: fixed;
+  top: calc(12px + env(safe-area-inset-top, 0px));
+  left: 12px;
+  z-index: 1000;
+
+  white-space: nowrap;
+  background: var(--rojo-salir);
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  padding: 8px 14px;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.15s;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.btn-salir:hover {
+  background: var(--rojo-salir-oscuro);
+}
+
+.btn-salir:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+/* =========================================
+    TÍTULO Y SUBTÍTULO
+   ========================================= */
+h1 {
+  font-size: clamp(1.5rem, 6vw, 2rem);
+  margin: 0 0 4px 0;
+  letter-spacing: 0.02em;
+}
+
+.sub {
+  color: var(--texto-suave);
+  margin: 0 0 28px 0;
+}
+
+/* =========================================
+    MARCADOR
+   ========================================= */
+.score {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin-bottom: 28px;
+}
+
+.score div {
+  flex: 1;
+  background: var(--caja);
+  border: 1px solid var(--borde);
+  border-radius: 12px;
+  padding: 12px 6px;
+}
+
+.score b {
+  display: block;
+  font-size: clamp(1.4rem, 5vw, 1.8rem);
+}
+
+.score span {
+  color: var(--texto-suave);
+  font-size: 0.85rem;
+}
+
+/* =========================================
+    ZONA CENTRAL (Tú vs Computadora)
+   ========================================= */
+.arena {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  min-height: 130px;
+  margin-bottom: 20px;
+}
+
+.hand {
+  display: flex;
+  flex-direction: column;   /* imagen arriba, texto abajo */
+  align-items: center;
+}
+
+/* IMAGEN GRANDE de Tú y Computadora */
+.hand img {
+  width: clamp(64px, 22vw, 96px);
+  height: clamp(64px, 22vw, 96px);
+  object-fit: contain;      /* la imagen se ve completa, sin deformarse */
+}
+
+.hand small {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--texto-suave);
+  margin-top: 8px;
+}
+
+.vs {
+  color: var(--texto-suave);
+}
+
+/* =========================================
+    MENSAJE DE RESULTADO
+   ========================================= */
+#msg {
+  min-height: 2.6em;
+  font-size: clamp(1.05rem, 4.5vw, 1.3rem);
+  font-weight: bold;
+  margin: 0 0 24px 0;
+}
+
+#msg.win  { color: var(--color-ganar); }
+#msg.lose { color: var(--color-perder); }
+#msg.tie  { color: var(--color-empate); }
+
+/* =========================================
+    BOTONES DE ELECCIÓN (piedra, papel, tijera)
+   ========================================= */
+.eleccion {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+
+.eleccion button {
+  flex: 1;
+  min-width: 0;
+  max-width: 150px;
+  background: var(--caja);
+  color: var(--texto);
+  border: 1px solid var(--borde);
+  border-radius: 14px;
+  padding: 14px 6px;
+  font: inherit;
+  cursor: pointer;
+  transition: border-color 0.15s, transform 0.15s;
+}
+
+.eleccion button:hover {
+  border-color: #fff;
+  transform: translateY(-3px);
+}
+
+.eleccion button:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+/* IMAGEN PEQUEÑA dentro de cada botón */
+.eleccion img.e {
+  width: clamp(40px, 14vw, 56px);
+  height: clamp(40px, 14vw, 56px);
+  object-fit: contain;
+  margin: 0 auto 6px auto;   /* centrada, con espacio antes del texto */
+}
+
+/* =========================================
+   BOTÓN REINICIAR MARCADOR
+   ========================================= */
+#reiniciar {
+  margin-top: 28px;
+  background: none;
+  border: none;
+  color: var(--texto-suave);
+  text-decoration: underline;
+  font: inherit;
+  cursor: pointer;
+}
+
+#reiniciar:hover {
+  color: var(--texto);
+}
+
+/* =========================================
+    PANTALLAS GRANDES
+   ========================================= */
+@media (min-width: 600px) {
+  body {
+    padding-top: 80px;
+  }
+
+  body::before {
+    height: 76px;
+  }
+
+  .btn-salir {
+    top: 20px;
+    left: 20px;
+    padding: 12px 28px;
+    font-size: 1rem;
+  }
+}
+
+/* =========================================
+    CELULARES MUY CHICOS
+   ========================================= */
+@media (max-width: 360px) {
+  body {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+
+  .eleccion button {
+    font-size: 0.9rem;
+  }
+}
+
+/* =========================================
+    ACCESIBILIDAD
+   ========================================= */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
+/* =========================================
+   BOTÓN CONFIRMAR
+   ========================================= */
+.btn-confirmar {
+  display: block;
+  margin: 20px auto 0 auto;
+  background: var(--color-ganar);   /* verde */
+  color: #000;
+  border: none;
+  border-radius: 12px;
+  padding: 12px 36px;
+  font: inherit;
+  font-weight: bold;
+  cursor: pointer;
+  transition: opacity 0.15s;
+}
+
+.btn-confirmar:hover {
+  opacity: 0.85;
+}
+
+.btn-confirmar:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+/* Hace que "hidden" siempre oculte el elemento */
+[hidden] {
+  display: none !important;
+}

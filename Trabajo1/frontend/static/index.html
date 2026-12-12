@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Piedra, papel o tijera</title>
+<link rel="stylesheet" href="/Trabajos/Trabajo1/frontend/static/style.css">
+</head>
+<body>
+<main>
+  <h1>Piedra, papel o tijera</h1>
+  <p class="sub">Elige tu jugada y gana a la computadora.</p>
+
+  <div class="score">
+    <div><b id="ganadas">0</b><span>Ganadas</span></div>
+    <div><b id="empates">0</b><span>Empates</span></div>
+    <div><b id="perdidas">0</b><span>Perdidas</span></div>
+  </div>
+
+  <div class="arena">
+    <div class="hand" id="tu"><img src="/Trabajos/Trabajo1/frontend/images/singo_interogacion.png"><small>Tú</small></div>
+    <div class="vs">vs</div>
+    <div class="hand" id="cpu"><img src="/Trabajos/Trabajo1/frontend/images/singo_interogacion.png"><small>Computadora</small></div>
+  </div>
+
+  <p id="msg" aria-live="polite">Haz tu primera jugada</p>
+
+  <div class="eleccion">
+    <button id="piedra"><img class="e" src="/Trabajos/Trabajo1/frontend/images/piedra.png" alt="">Piedra</button>
+    <button id="papel"><img class="e" src="/Trabajos/Trabajo1/frontend/images/imagen_de_papel.png" alt="">Papel</button>
+    <button id="tijera"><img class="e" src="/Trabajos/Trabajo1/frontend/images/tijeras.png" alt="">Tijera</button>  
+  </div>
+
+  <button id="confirmar" class="btn-confirmar" type="button" hidden>Confirmar</button>
+
+
+  <button id="reiniciar" type="button">Reiniciar marcador</button>
+</main>
+<script src="/Trabajos/Trabajo1/frontend/static/scripts.js"></script>
+</body>
+</html>
