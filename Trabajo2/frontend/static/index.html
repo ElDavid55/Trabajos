@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Iniciar Sesión</title>
-    <link rel="stylesheet" href="/Trabajos/Trabajo2/frontend/static/styles/style.css">
+    <link rel="stylesheet" href="styles/style.css">
 </head>
 <body>
     <div class="cloud c1"></div>
@@ -14,11 +14,12 @@
     <div class="cloud c5"></div>
 
     <main class="login-container">
-        <form class="login-form" action="#" method="POST">
+        <form class="login-form" action="../../backend/validacion.php" method="POST">
             <h2>Iniciar Sesión</h2>
+
             <div class="input-group">
-                <label for="username"></label>
-                <input type="username" id="username" name="username" placeholder="Usuario" required>
+                <label for="email"></label>
+                <input type="text" id="username" name="usuario" placeholder="Nombre de usuario o correo" required>
             </div>
 
             <div class="input-group">
@@ -28,7 +29,8 @@
 
             <button type="submit" class="btn-submit">Entrar</button>
         </form>
-        <p class="registro">¿No tienes cuenta? <a href="registro.html" data-direccion="arriba">Crear cuenta</a></p>    </main>
-    <script src="/Trabajos/Trabajo2/frontend/static/scripts.js""></script>
+        <p class="registro">¿No tienes cuenta? <a href="registro.html" data-direccion="arriba">Crear cuenta</a></p>
+    </main>
+    <script src="scripts.js"></script>
 </body>
 </html>
